@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presentes dos Noivos 💚</title>
+  <style>
+    :root {
+      --olive: #808000;
+      --olive-dark: #6b6b00;
+      --bg: #ffffff;
+      --card: #fafafa;
+      --muted: #666;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Inter, "Poppins", Arial, sans-serif; }
+    body { background: var(--bg); color: #222; line-height: 1.5; overflow-x: hidden; padding: 24px; }
+    a { text-decoration: none; }
+    button { cursor: pointer; font-family: inherit; }
+    .page { display: none; opacity: 0; transition: opacity .3s ease; }
+    .page.active { display: block; opacity: 1; }
+    header {
+      background: linear-gradient(135deg, var(--olive), #a6a659);
+      color: #fff;
+      padding: 40px;
+      border-radius: 12px;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    header h1 { font-size: 1.6rem; letter-spacing: 0.6px; }
+    .container { max-width: 920px; margin: 0 auto; }
+    .welcome { text-align: center; }
+    .welcome p { font-size: 1.05rem; margin-bottom: 20px; color: #333; }
+    .welcome button {
+      background: var(--olive);
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-weight: 700;
+      transition: all .2s;
+    }
+    .welcome button:hover { background: var(--olive-dark); transform: scale(1.05); }
+    h2 {
+      color: var(--olive);
+      text-align: center;
+      margin-bottom: 18px;
+      font-size: 1.25rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 2px solid var(--olive);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+      transition: transform .16s, box-shadow .16s;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+      border-color: var(--olive-dark);
+    }
+    .card {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+  }
+
+    .card .title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #111;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card .meta { color: var(--muted); font-size: .95rem; }
+    .actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: flex-end;
+      margin-top: auto;
+    }
+    button.copy-btn {
+      background: var(--olive);
+      color: #fff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      transition: transform .12s, background .12s;
+    }
+    button.copy-btn:hover {
+      transform: scale(1.03);
+      background: var(--olive-dark);
+    }
+    .small { font-size: .92rem; color: var(--muted); }
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 9999;
+      background: #0b0;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 10px;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity .2s, transform .2s;
+      font-weight: 600;
+      pointer-events: none;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .instructions {
+      margin-top: 18px;
+      background: #fff9f0;
+      border: 1px solid #f0e6d6;
+      padding: 12px;
+      border-radius: 10px;
+      color: #6a5e3b;
+      font-size: .95rem;
+    }
+    @media (max-width: 520px) {
+      header { padding: 28px; }
+      .actions { flex-direction: column; align-items: stretch; }
+      .card { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section id="page1" class="page active">
+      <header>
+        <h1>Presentes dos Noivos 💚</h1>
+      </header>
+      <div class="welcome">
+        <p>O maior presente é tê-los conosco neste momento tão especial. 💕</p>
+        <p>Como já temos nosso lar e tudo o que precisamos para o dia a dia, optamos por não fazer uma lista de presentes físicos.</p>
+        <p>Se desejarem nos presentear, a forma que escolhemos é em contribuição financeira, um gesto de carinho que ajudará a realizar nossos sonhos juntos.</p>
+        <button id="goToGifts">Enviar Presente</button>
+      </div>
+    </section>
+
+    <section id="page2" class="page">
+      <main>
+        <h2>Presenteei os noivos de uma forma um tanto quanto... diferente!</h2>
+        <div class="grid" aria-live="polite">
+
+          <article class="card" data-pix-key="wallescafeijao@gmail.com" data-amount="140.00" aria-label="Para a Noiva não jogar o buquê para sua namorada - 140 reais">
+            <img src="vanessaejoaoii751.jpg" alt="align-items">
+            <div class="title">💐 Para a Noiva não jogar o buquê para sua namorada</div>
+            <div class="meta small">Valor sugerido: <strong>R$ 140,00</strong></div>
+            <div class="actions"><button class="copy-btn" type="button">Copiar PIX + Valor</button></div>
+          </article>
+
+          <article class="card" data-pix-key="wallescafeijao@gmail.com" data-amount="180.00" aria-label="Primeiro lugar na fila do buffet - 180 reais">
+            <img src="buffet.jpg" alt="Primeiro lugar na fila do buffet">
+            <div class="title">🎂 Primeiro lugar na fila do buffet</div>
+            <div class="meta small">Valor sugerido: <strong>R$ 180,00</strong></div>
+            <div class="actions"><button class="copy-btn" type="button">Copiar PIX + Valor</button></div>
+          </article>
+
+          <article class="card" data-pix-key="wallescafeijao@gmail.com" data-amount="200.00" aria-label="Cobertor para noiva - 200 reais">
+            <img src="razao.webp" alt="Cobertor da noiva">
+            <div class="title">🛏️ Cobertor para noiva estar sempre coberta de razão</div>
+            <div class="meta small">Valor sugerido: <strong>R$ 200,00</strong></div>
+            <div class="actions"><button class="copy-btn" type="button">Copiar PIX + Valor</button></div>
+          </article>
+
+          <article class="card" data-pix-key="wallescafeijao@gmail.com" data-amount="350.00" aria-label="Perguntar quando vêm os filhos - 350 reais">
+            <img src="filhos.jpg" alt="Perguntar sobre filhos">
+            <div class="title">👶 Poder perguntar quando vêm os filhos</div>
+            <div class="meta small">Valor sugerido: <strong>R$ 350,00</strong></div>
+            <div class="actions"><button class="copy-btn" type="button">Copiar PIX + Valor</button></div>
+          </article>
+
+          <article class="card" data-pix-key="wallescafeijao@gmail.com" data-amount="10000.00" aria-label="Lua de mel - 10.000 reais">
+            <img src="lua de mel 1.jpg" alt="Lua de mel">
+            <div class="title">✈️ Poder ir na lua de mel</div>
+            <div class="meta small">Valor sugerido: <strong>R$ 10.000,00</strong></div>
+            <div class="actions"><button class="copy-btn" type="button">Copiar PIX + Valor</button></div>
+          </article>
+
+          <article class="card" data-pix-key="wallescafeijao@gmail.com" data-amount="7000.00" aria-label="Levar alguém não convidado - 7.000 reais">
+            <img src="convidado n convida.jpg" alt="Levar alguém não convidado">
+            <div class="title">🧳 Levar alguém que não foi convidada</div>
+            <div class="meta small">Valor sugerido: <strong>R$ 7.000,00</strong></div>
+            <div class="actions"><button class="copy-btn" type="button">Copiar PIX + Valor</button></div>
+          </article>
+
+          <article class="card" data-pix-key="wallescafeijao@gmail.com" data-amount="250.00" aria-label="Lingerie noiva - 250 reais">
+            <img src="calcinhas noiva.webp" alt="Lingerie noiva">
+            <div class="title">👙 Lingerie para a noiva</div>
+            <div class="meta small">Valor sugerido: <strong>R$ 250,00</strong></div>
+            <div class="actions"><button class="copy-btn" type="button">Copiar PIX + Valor</button></div>
+          </article>
+
+          <article class="card" data-pix-key="wallescafeijao@gmail.com" data-amount="200.00" aria-label="Cueca noivo - 200 reais">
+            <img src="cueca do noivo.jpeg" alt="Cueca noivo">
+            <div class="title">👔 Cueca para o noivo usar nas noites de núpcias</div>
+            <div class="meta small">Valor sugerido: <strong>R$ 200,00</strong></div>
+            <div class="actions"><button class="copy-btn" type="button">Copiar PIX + Valor</button></div>
+          </article>
+
+          <article class="card" data-pix-key="wallescafeijao@gmail.com" data-amount="300.00" aria-label="Alexa noiva - 300 reais">
+            <img src="alexa.jpeg" alt="Alexa">
+            <div class="title">📢 Alexa (para a noiva não mandar só no noivo)</div>
+            <div class="meta small">Valor sugerido: <strong>R$ 300,00</strong></div>
+            <div class="actions"><button class="copy-btn" type="button">Copiar PIX + Valor</button></div>
+          </article>
+
+          <article class="card" data-pix-key="wallescafeijao@gmail.com" data-amount="600.00" aria-label="Parente favorito - 600 reais">
+            <img src="parentes queridos.jpg" alt="Seja nosso parente favorito">
+            <div class="title">👪 Seja nosso parente favorito! Grande oportunidade!</div>
+            <div class="meta small">Valor sugerido: <strong>R$ 600,00</strong></div>
+            <div class="actions"><button class="copy-btn" type="button">Copiar PIX + Valor</button></div>
+          </article>
+
+          <article class="card" data-pix-key="wallescafeijao@gmail.com" data-amount="250.00" aria-label="Rolo de macarrão - 250 reais">
+            <img src="rolo de macarrao.webp" alt="Rolo de macarrão">
+            <div class="title"> Rolo de macarrão para noiva (para quando o noivo aprontar)</div>
+            <div class="meta small">Valor sugerido: <strong>R$ 250,00</strong></div>
+            <div class="actions"><button class="copy-btn" type="button">Copiar PIX + Valor</button></div>
+          </article>
+
+          <article class="card" data-pix-key="wallescafeijao@gmail.com" data-amount="250.00" aria-label="Capacete rolo macarrão - 250 reais">
+            <img src="capacete do noivo.jpg" alt="Capacete proteção">
+            <div class="title">🪖 Capacete contra o rolo de macarrão (para o noivo se proteger)</div>
+            <div class="meta small">Valor sugerido: <strong>R$ 250,00</strong></div>
+            <div class="actions"><button class="copy-btn" type="button">Copiar PIX + Valor</button></div>
+          </article>
+
+          <article class="card" data-pix-key="wallescafeijao@gmail.com" data-amount="180.00" aria-label="Taxa para noiva jogar buquê - 180 reais">
+            <img src="buque noiva.jpg" alt="Taxa jogar buquê">
+            <div class="title">💐 Taxa para a noiva jogar o buquê na sua direção</div>
+            <div class="meta small">Valor sugerido: <strong>R$ 180,00</strong></div>
+            <div class="actions"><button class="copy-btn" type="button">Copiar PIX + Valor</button></div>
+          </article>
+
+          <article class="card" data-pix-key="wallescafeijao@gmail.com" data-amount="130.00" aria-label="Só pra dizer que não dei nada - 130 reais">
+            <img src="so pra não dizer q n dei nada.jpg" alt="Não dei nada">
+            <div class="title">🤷‍♂️ Só pra dizer que não dei nada</div>
+            <div class="meta small">Valor sugerido: <strong>R$ 130,00</strong></div>
+            <div class="actions"><button class="copy-btn" type="button">Copiar PIX + Valor</button></div>
+          </article>
+
+          <article class="card" data-pix-key="wallescafeijao@gmail.com" data-amount="300.00" aria-label="Ajuda na lua de mel - 300 reais">
+            <img src="lua de mel 2.jpg" alt="Ajuda na lua de mel">
+            <div class="title">💰 Ajuda na lua de mel</div>
+            <div class="meta small">Valor sugerido: <strong>R$ 300,00</strong></div>
+            <div class="actions"><button class="copy-btn" type="button">Copiar PIX + Valor</button></div>
+          </article>
+
+          <article class="card" data-pix-key="wallescafeijao@gmail.com" data-amount="300.00" aria-label="Taxa para ajudar na paciência da noiva - 300 reais">
+            <img src="sem paciencia.webp" alt="Paciencia da noiva">
+            <div class="title">🧘‍♀️ Taxa para ajudar na paciência da noiva</div>
+            <div class="meta small">Valor sugerido: <strong>R$ 300,00</strong></div>
+            <div class="actions"><button class="copy-btn" type="button">Copiar PIX + Valor</button></div>
+          </article>
+
+          <article class="card" data-pix-key="wallescafeijao@gmail.com" data-amount="350.00" aria-label="Perguntar se vai cortar o bolo - 350 reais">
+            <img src="bolo.png" alt="Perguntar sobre bolo">
+            <div class="title">🍰 Perguntar se vai cortar o bolo</div>
+            <div class="meta small">Valor sugerido: <strong>R$ 350,00</strong></div>
+            <div class="actions"><button class="copy-btn" type="button">Copiar PIX + Valor</button></div>
+          </article>
+
+        </div>
+
+        <div class="instructions" role="status" aria-live="polite" style="margin-top:20px;">
+          <strong>Como usar:</strong>
+          <ol style="margin-top:8px;padding-left:18px;">
+            <li>Clique em <em>Copiar PIX + Valor</em>.</li>
+            <li>Abra o app do seu banco → Pix → Transferir → Cole a chave e o valor.</li>
+            <li>Confirme os dados e conclua a transferência.</li>
+          </ol>
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="assertive">Copiado para a área de transferência</div>
+
+  <script>
+    const page1 = document.getElementById('page1');
+    const page2 = document.getElementById('page2');
+    document.getElementById('goToGifts').addEventListener('click', () => {
+      page1.classList.remove('active');
+      page2.classList.add('active');
+    });
+
+    (function(){
+      function formatBRL(amount){
+        return Number(amount||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+      }
+      function buildCopyText(key, amount){
+        return `: ${key}\n: ${formatBRL(amount)}\n\n`;
+      }
+
+      const cards = document.querySelectorAll('.card');
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(msg){
+        toast.textContent = msg;
+        toast.classList.add('show');
+        if(toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(()=> toast.classList.remove('show'), 2500);
+      }
+
+      async function copyTextToClipboard(text){
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch(e) {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            const ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            return ok;
+          } catch(err) {
+            return false;
+          }
+        }
+      }
+
+      cards.forEach(card => {
+        const btn = card.querySelector('.copy-btn');
+        btn.addEventListener('click', async () => {
+          const key = card.dataset.pixKey?.trim() || '';
+          const amount = card.dataset.amount || '0.00';
+          if (!key) {
+            showToast('Chave PIX não configurada.');
+            return;
+          }
+          const text = buildCopyText(key, amount);
+          const ok = await copyTextToClipboard(text);
+          if(ok) {
+            showToast('Chave PIX e valor copiados ✅');
+            btn.setAttribute('aria-pressed','true');
+            setTimeout(()=> btn.removeAttribute('aria-pressed'), 800);
+          } else {
+            showToast('Erro ao copiar. Selecione e copie manualmente.');
+          }
+        });
+        card.addEventListener('keydown', (e) => {
+          if(e.key==='Enter' || e.key===' ') {
+            e.preventDefault();
+            card.querySelector('.copy-btn').click();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
